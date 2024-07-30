@@ -39,3 +39,37 @@ If you made a mistake and/or want to remove a certain project from the schedule 
 For more information on the `/schedule` commands you can run `/help schedule` or read the related [wiki page](#).
 
 ## Announcement Configurations Setup
+
+Now you'll need to create one or more announcements configuration(s) to choose how/where announcements messages are delivered via the `/updates` command
+
+Run `/updates newtemplate` to create a new configuration, this command optionally takes 2 paramteres:
+- **`channel`** : a channel selector - the channel where updates from this configuration will be sent.
+- **`template_message`** : (_optional_) a text message to be included with the update embed
+
+> [!IMPORTANT]
+> It is necessary that a certain channel is set in the announcement config for it to work.
+
+### The Filters
+
+After submitting the command, a modal will pop up, allowing you to configure filters for updates announced by this configuration, this is completely optional and if you don't want to set any filters just press submit without adding anything else; 
+you can also set filters for a specific announcement config later using a dedicated command.
+
+this system allows to customize completely where to send which updates for the various scheduled projects and also ruling them out via project IDs, and CurseForge Tags [e.g. `minecraft:forge`, `minecraft:1.12.2`, ...].
+
+For more information on how filters work refer to the [`/updates setfilters` command](#) page.
+
+> [!NOTE]
+> The Filters system is relatively untested, feel free to report any issue that arises when using it.
+
+### Other related commands
+
+if a certain announcement configuration was misconfigured it may stop announcements from working, while most of the settings should notify errors properly if you do something wrong, the system still allows for the channel in the configuration to be set to null.
+
+To see an overview of all the created announcement configurations on the current server, run the `/updates showconfigs` command.
+
+You can edit the various components of a configuration via the following dedicated commands:
+- `/updates setchannel`: Sets the channel for a specific configuration, if the channel parameter is omitted the channel is set to *empty* and the config will be disabled (no announcements will be posted)
+- `/updates setmessage`: Sets the messsage that accompanies the update message embed.
+- `/updates setfilters`: Opens the filters editing modal allowing you to make changes.
+
+Finally you can remove a configuration you don't want anymore using the `/updates removetemplate` command.
