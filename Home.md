@@ -27,7 +27,7 @@ _The limit might be increased in the future._
 > [!NOTE]
 > These pages will document bot commands, their usage & use-cases.
 
-- [Getting Started (Setup announcements)](Getting-Started.md)
+- [Getting Started (Setup announcements)](./Getting-Started)
 - Commands
   - [General commands](#)
   - [/schedule commands](#)
